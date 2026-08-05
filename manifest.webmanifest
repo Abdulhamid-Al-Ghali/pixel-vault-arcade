@@ -1,0 +1,40 @@
+{
+	"name": "Pixel Vault Arcade",
+	"short_name": "Pixel Vault",
+	"description": "Nine hand-built browser games that run completely offline: snake, an endless runner, a hot air balloon, a maze chase, brick breaker, flappy, road hopper, tic-tac-toe and 2048.",
+	"start_url": "./index.html",
+	"scope": "./",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#070a12",
+	"theme_color": "#070a12",
+	"categories": ["games", "entertainment"],
+	"lang": "en",
+	"dir": "ltr",
+	"icons": [
+		{
+			"src": "assets/icons/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "assets/icons/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "assets/icons/icon-maskable-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	],
+	"shortcuts": [
+		{ "name": "Neon Snake", "url": "./games/snake.html" },
+		{ "name": "Desert Dash", "url": "./games/dino.html" },
+		{ "name": "Maze Muncher", "url": "./games/pacman.html" },
+		{ "name": "2048", "url": "./games/2048.html" }
+	]
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Maze Muncher — Pixel Vault Arcade</title>
+	<meta name="description" content="Eat every dot while four ghosts hunt you. Power pellets flip the chase.">
+	<meta name="theme-color" content="#070a12">
+	<meta name="color-scheme" content="dark">
+	<meta name="author" content="Abode">
+	<meta property="og:title" content="Maze Muncher — Pixel Vault Arcade">
+	<meta property="og:description" content="Eat every dot while four ghosts hunt you. Power pellets flip the chase.">
+	<meta property="og:type" content="website">
+	<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+	<link rel="manifest" href="../manifest.webmanifest">
+	<link rel="stylesheet" href="../css/base.css">
+	<link rel="stylesheet" href="../css/game.css">
+</head>
+<body data-root="../" style="--accent:#ffd93d;--ar:0.9048">
+<a class="skip-link" href="#play">Skip to the game</a>
+<header class="topbar">
+	<div class="shell topbar__in">
+		<a class="brand" href="../index.html"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="25" rx="7" fill="#111a2c" stroke="var(--accent)" stroke-width="2"/><rect x="9" y="14" width="9" height="3" rx="1.5" fill="var(--accent)"/><rect x="12" y="11" width="3" height="9" rx="1.5" fill="var(--accent)"/><circle cx="26" cy="14" r="2.6" fill="#6bc4ff"/><circle cx="31" cy="20" r="2.6" fill="#ff6b7a"/><rect x="11" y="32" width="18" height="4" rx="2" fill="#243250"/></svg><span class="brand__name"><span data-site="shortName">Pixel Vault</span> Arcade</span></a>
+		<nav class="topnav" aria-label="Main">
+			<a href="../index.html#games">Games</a>
+			<a class="is-hide-sm" href="../index.html#about">About</a>
+			<a class="is-hide-sm" href="#" data-random-game>Surprise me</a>
+			<button type="button" class="icon-btn" data-action="mute" aria-pressed="false" title="Sound on">
+				<span data-mute-icon aria-hidden="true">&#128266;</span>
+				<span class="sr-only" data-mute-label>Sound on</span>
+			</button>
+		</nav>
+	</div>
+</header>
+<main class="game-main shell">
+
+	<nav class="crumbs" aria-label="Breadcrumb">
+		<a href="../index.html">Arcade</a> / <a href="../index.html#games">Games</a> / Maze Muncher
+	</nav>
+
+	<div class="game-head">
+		<div>
+			<p class="eyebrow">Maze chase</p>
+			<h1>Maze Muncher</h1>
+			<p class="game-head__lede">A Pac-Man style chase with one twist: the maze is generated fresh for every level, so nobody can memorise the perfect route.</p>
+		</div>
+		<span class="game-head__badge">New maze each level</span>
+	</div>
+
+	<div class="rig" id="play">
+		<section class="stage-wrap" aria-label="Game">
+			<div class="hud">
+					<div class="hud__cell hud__cell--accent">
+						<span class="hud__key">Score</span>
+						<span class="hud__val" data-hud="score">0</span>
+					</div>
+					<div class="hud__cell">
+						<span class="hud__key">Best</span>
+						<span class="hud__val" data-hud="best">0</span>
+					</div>
+					<div class="hud__cell">
+						<span class="hud__key">Lives</span>
+						<span class="hud__val" data-hud="lives">3</span>
+					</div>
+					<div class="hud__cell">
+						<span class="hud__key">Level</span>
+						<span class="hud__val" data-hud="level">1</span>
+					</div>
+			</div>
+				<div class="stage">
+					<canvas data-canvas width="532" height="588" aria-label="Maze Muncher game area" role="img"></canvas>
+					<div class="overlay" data-overlay hidden></div>
+				</div>
+				<div class="stage-bar">
+					<div class="stage-bar__group">
+						<button type="button" class="btn btn--sm" data-action="restart">Restart</button>
+						<button type="button" class="btn btn--sm btn--ghost" data-action="pause">Pause</button>
+						<button type="button" class="btn btn--sm btn--ghost" data-action="mute" aria-pressed="false"><span data-mute-icon aria-hidden="true">&#128266;</span><span data-mute-label>Sound on</span></button>
+					</div>
+					<p class="stage-bar__note">Best score is saved on this device only.</p>
+				</div>
+				<div class="dpad" aria-label="Touch controls">
+					<button type="button" class="dpad__up" data-dir="up" aria-label="Up">&uarr;</button>
+					<button type="button" class="dpad__left" data-dir="left" aria-label="Left">&larr;</button>
+					<button type="button" class="dpad__down" data-dir="down" aria-label="Down">&darr;</button>
+					<button type="button" class="dpad__right" data-dir="right" aria-label="Right">&rarr;</button>
+				</div>
+		</section>
+			<aside class="side">
+				<div class="side__box">
+					<h2>Controls</h2>
+					<dl class="keys">
+						<div class="keys__row"><dt>Move</dt><dd><kbd>&uarr; &darr; &larr; &rarr;</kbd></dd></div>
+						<div class="keys__row"><dt>Move (alt)</dt><dd><kbd>W A S D</kbd></dd></div>
+						<div class="keys__row"><dt>Pause</dt><dd><kbd>P</kbd></dd></div>
+						<div class="keys__row"><dt>Restart</dt><dd><kbd>R</kbd></dd></div>
+					</dl>
+				</div>
+				<div class="side__box">
+					<h2>How it works</h2>
+					<div class="rules"><p>Dots are 10 points, power pellets 50, and a chain of frightened ghosts pays 200, 400, 800 and 1600.</p><p><strong>Clear every dot to build a brand new maze.</strong> Ghosts alternate between scattering to their corner and hunting you down.</p></div>
+				</div>
+				<div class="side__box">
+					<h2>Tips</h2>
+					<ul class="tips">
+						<li>Turn early — your next direction is taken at the following junction.</li>
+						<li>Save a power pellet for when two ghosts corner you.</li>
+						<li>Eaten ghosts return home fast, so chain them while the timer bar lasts.</li>
+					</ul>
+				</div>
+			</aside>
+	</div>
+
+	<section>
+		<h2 class="eyebrow" style="margin-bottom:.9rem">Play next</h2>
+		<div class="next-up">
+				<a class="chip" href="breakout.html" style="--accent:#6bc4ff">Brick Breaker</a>
+				<a class="chip" href="flappy.html" style="--accent:#7ae0d0">Flap Quest</a>
+				<a class="chip" href="frogger.html" style="--accent:#b58cff">Road Hopper</a>
+			<a class="chip" href="../index.html#games">All nine games &rarr;</a>
+		</div>
+	</section>
+
+</main>
+<footer class="footer">
+	<div class="shell">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<a class="brand" href="../index.html"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="25" rx="7" fill="#111a2c" stroke="var(--accent)" stroke-width="2"/><rect x="9" y="14" width="9" height="3" rx="1.5" fill="var(--accent)"/><rect x="12" y="11" width="3" height="9" rx="1.5" fill="var(--accent)"/><circle cx="26" cy="14" r="2.6" fill="#6bc4ff"/><circle cx="31" cy="20" r="2.6" fill="#ff6b7a"/><rect x="11" y="32" width="18" height="4" rx="2" fill="#243250"/></svg><span class="brand__name"><span data-site="shortName">Pixel Vault</span> Arcade</span></a>
+				<p class="footer__blurb"><span data-site="tagline">Nine offline games. No installs, no ads, no internet required.</span></p>
+			</div>
+			<div>
+				<h3>Games</h3>
+				<ul class="footer__list">
+					<li><a href="../games/snake.html">Neon Snake</a></li>
+					<li><a href="../games/dino.html">Desert Dash</a></li>
+					<li><a href="../games/balloon.html">Sky Drifter</a></li>
+					<li><a href="../games/pacman.html">Maze Muncher</a></li>
+					<li><a href="../games/breakout.html">Brick Breaker</a></li>
+					<li><a href="../games/flappy.html">Flap Quest</a></li>
+					<li><a href="../games/frogger.html">Road Hopper</a></li>
+					<li><a href="../games/tic-tac-toe.html">Tic-Tac-Toe</a></li>
+					<li><a href="../games/2048.html">2048</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3>Project</h3>
+				<ul class="footer__list">
+					<li><a href="https://github.com/your-username/pixel-vault-arcade" data-site-href="github" rel="noopener">Source on GitHub</a></li>
+					<li><a href="mailto:abodeseif123@gmail.com" data-site-href="email">Contact the author</a></li>
+					<li><a href="../LICENSE">Licence</a></li>
+					<li><span data-site="location">Beirut, Lebanon</span></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer__base">
+			<p>&copy; <span data-site="year">2026</span> <strong><span data-site="owner">Abode</span></strong> &middot;
+				<span data-site="license">All rights reserved</span>. Built from scratch, no engines, no trackers.</p>
+			<span class="footer__badge">v<span data-site="version">1.0.0</span></span>
+		</div>
+	</div>
+</footer>
+	<script src="../js/site-config.js"></script>
+	<script src="../js/core/engine.js"></script>
+	<script src="../js/core/shell.js"></script>
+	<script src="../js/games/pacman.js"></script>
+</body>
+</html>

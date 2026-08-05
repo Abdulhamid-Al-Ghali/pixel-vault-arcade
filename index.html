@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Pixel Vault Arcade — nine offline games in your browser</title>
+	<meta name="description" content="Nine hand-built browser games that run completely offline: snake, an endless runner, a hot air balloon, a maze chase, brick breaker, flappy, road hopper, tic-tac-toe and 2048.">
+	<meta name="theme-color" content="#070a12">
+	<meta name="color-scheme" content="dark">
+	<meta name="author" content="Abode">
+	<meta property="og:title" content="Pixel Vault Arcade — nine offline games in your browser">
+	<meta property="og:description" content="Nine hand-built browser games that run completely offline: snake, an endless runner, a hot air balloon, a maze chase, brick breaker, flappy, road hopper, tic-tac-toe and 2048.">
+	<meta property="og:type" content="website">
+	<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="stylesheet" href="css/base.css">
+	<link rel="stylesheet" href="css/home.css">
+</head>
+<body data-root="./">
+<a class="skip-link" href="#games">Skip to the games</a>
+<header class="topbar">
+	<div class="shell topbar__in">
+		<a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="25" rx="7" fill="#111a2c" stroke="var(--accent)" stroke-width="2"/><rect x="9" y="14" width="9" height="3" rx="1.5" fill="var(--accent)"/><rect x="12" y="11" width="3" height="9" rx="1.5" fill="var(--accent)"/><circle cx="26" cy="14" r="2.6" fill="#6bc4ff"/><circle cx="31" cy="20" r="2.6" fill="#ff6b7a"/><rect x="11" y="32" width="18" height="4" rx="2" fill="#243250"/></svg><span class="brand__name"><span data-site="shortName">Pixel Vault</span> Arcade</span></a>
+		<nav class="topnav" aria-label="Main">
+			<a href="index.html#games" aria-current="page">Games</a>
+			<a class="is-hide-sm" href="index.html#about">About</a>
+			<a class="is-hide-sm" href="#" data-random-game>Surprise me</a>
+			<button type="button" class="icon-btn" data-action="mute" aria-pressed="false" title="Sound on">
+				<span data-mute-icon aria-hidden="true">&#128266;</span>
+				<span class="sr-only" data-mute-label>Sound on</span>
+			</button>
+		</nav>
+	</div>
+</header>
+<main id="top">
+
+	<section class="hero">
+		<div class="shell hero__in">
+			<div>
+				<p class="eyebrow">Zero installs &middot; Zero ads &middot; Zero tracking</p>
+				<h1 class="hero__title">Nine games that work with the <em>internet switched off</em>.</h1>
+				<p class="hero__lede">Nine offline games. No installs, no ads, no internet required. Every game here is written from scratch in plain HTML, CSS and
+					JavaScript &mdash; no engine, no frameworks, no third party scripts. Load the page once
+					and it keeps working on a plane, in a lift, or on the worst hotel wifi you have ever met.</p>
+				<div class="hero__cta">
+					<a class="btn btn--accent" href="#games">Browse the lineup</a>
+					<button type="button" class="btn btn--ghost" data-random-game>Surprise me</button>
+				</div>
+				<div class="hero__meta">
+					<span>9 games</span>
+					<span>Works offline</span>
+					<span>Phone friendly</span>
+					<span>Scores saved locally</span>
+				</div>
+			</div>
+			<div class="cabinet">
+				<div class="cabinet__screen"><svg viewBox="0 0 320 240" role="img" aria-label="Arcade screen showing a snake game">
+<rect width="320" height="240" fill="#04070f"/>
+<g fill="#0e1830">
+<rect x="20" y="20" width="280" height="14" rx="7"/><rect x="20" y="206" width="280" height="14" rx="7"/>
+<rect x="20" y="34" width="14" height="186" rx="7"/><rect x="286" y="34" width="14" height="186" rx="7"/></g>
+<g fill="#34e5a0">
+<rect x="88" y="96" width="18" height="18" rx="5"/><rect x="108" y="96" width="18" height="18" rx="5"/>
+<rect x="128" y="96" width="18" height="18" rx="5"/><rect x="148" y="96" width="18" height="18" rx="5"/>
+<rect x="148" y="116" width="18" height="18" rx="5"/><rect x="148" y="136" width="18" height="18" rx="5"/></g>
+<circle cx="216" cy="78" r="9" fill="#ff6b7a"/>
+<g fill="#f0e2b8"><circle cx="70" cy="166" r="3"/><circle cx="94" cy="166" r="3"/><circle cx="118" cy="166" r="3"/><circle cx="142" cy="166" r="3"/></g>
+<path d="M232 150V134a13 13 0 0 1 26 0v16l-5-5-4 5-4-5-4 5-5-5z" fill="#c58cff"/>
+<g fill="#fff"><circle cx="240" cy="136" r="3.4"/><circle cx="250" cy="136" r="3.4"/></g>
+<g font-family="ui-monospace, monospace" font-size="11" fill="#6c7a9c" letter-spacing="2">
+<text x="38" y="58">SCORE 1280</text><text x="210" y="58">BEST 4310</text></g>
+<rect x="38" y="186" width="120" height="5" rx="2.5" fill="#34e5a0" opacity="0.5"/>
+</svg></div>
+				<div class="cabinet__panel">
+					<div class="cabinet__dots"><i></i><i></i><i></i></div>
+					<span class="cabinet__label">Insert nothing &middot; Play free</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="games">
+		<div class="shell">
+			<div class="section__head">
+				<div>
+					<p class="eyebrow">The lineup</p>
+					<h2>Pick a cabinet</h2>
+				</div>
+				<p class="sub">Arcade classics, reflex tests and brain games. Each one keeps its own
+					best score on your device.</p>
+			</div>
+			<div class="game-grid">
+			<a class="card" href="games/snake.html" style="--accent:#34e5a0" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Snake game art">
+<g fill="#1b2742"><rect x="14" y="14" width="172" height="92" rx="8"/></g>
+<g fill="var(--accent)">
+<rect x="38" y="36" width="16" height="16" rx="4"/><rect x="56" y="36" width="16" height="16" rx="4"/>
+<rect x="74" y="36" width="16" height="16" rx="4"/><rect x="74" y="54" width="16" height="16" rx="4"/>
+<rect x="74" y="72" width="16" height="16" rx="4"/><rect x="92" y="72" width="16" height="16" rx="4"/>
+<rect x="110" y="72" width="16" height="16" rx="4"/></g>
+<circle cx="148" cy="46" r="9" fill="#ff6b7a"/>
+<rect x="146" y="33" width="4" height="7" rx="2" fill="#4ee08a"/>
+<g fill="#0b1424"><circle cx="116" cy="78" r="2"/><circle cx="122" cy="78" r="2"/></g>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Arcade classic</p>
+					<h3 class="card__title">Neon Snake</h3>
+					<p class="card__text">Grow the tail, eat the fruit, and never bite yourself. Speeds up with every bite.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/dino.html" style="--accent:#f5b544" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Endless runner art">
+<path d="M8 92h184" stroke="#2b3a5c" stroke-width="3" stroke-linecap="round"/>
+<g fill="var(--accent)">
+<rect x="40" y="38" width="26" height="20" rx="4"/><rect x="62" y="46" width="10" height="6"/>
+<rect x="34" y="52" width="26" height="26" rx="4"/><rect x="28" y="58" width="10" height="6" rx="2"/>
+<rect x="38" y="78" width="7" height="12" rx="2"/><rect x="52" y="78" width="7" height="12" rx="2"/></g>
+<circle cx="56" cy="46" r="2.4" fill="#0b1424"/>
+<g fill="#3f7f5f">
+<rect x="126" y="56" width="9" height="36" rx="4"/><rect x="116" y="66" width="9" height="16" rx="4"/>
+<rect x="136" y="70" width="9" height="14" rx="4"/></g>
+<g fill="#243250"><rect x="96" y="26" width="22" height="6" rx="3"/><rect x="150" y="20" width="30" height="6" rx="3"/></g>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Endless runner</p>
+					<h3 class="card__title">Desert Dash</h3>
+					<p class="card__text">The offline runner you already know. Jump the cactus, duck the birds, keep going.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/balloon.html" style="--accent:#ff8a5c" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Hot air balloon art">
+<g fill="#1b2742"><ellipse cx="44" cy="32" rx="22" ry="9"/><ellipse cx="156" cy="84" rx="26" ry="10"/></g>
+<path d="M100 20c17 0 30 13 30 30 0 16-16 27-30 41-14-14-30-25-30-41 0-17 13-30 30-30z" fill="var(--accent)"/>
+<path d="M100 20c8 0 12 13 12 30 0 16-6 27-12 41-6-14-12-25-12-41 0-17 4-30 12-30z" fill="rgba(4,10,20,0.22)"/>
+<path d="M92 91h16l-3 8H95z" fill="#8b6b3f"/>
+<rect x="90" y="98" width="20" height="13" rx="3" fill="#a97c46"/>
+<g stroke="#ffd45c" stroke-width="2"><path d="M94 91v-4M106 91v-4"/></g>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Casual flight</p>
+					<h3 class="card__title">Sky Drifter</h3>
+					<p class="card__text">Burn fuel to climb, glide to save it, and thread a balloon through the gaps.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/pacman.html" style="--accent:#ffd93d" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Maze chase art">
+<g fill="#16233f"><rect x="16" y="18" width="168" height="12" rx="6"/><rect x="16" y="90" width="168" height="12" rx="6"/></g>
+<path d="M62 60a26 26 0 1 1 0-1l-26 1z" fill="var(--accent)" transform="rotate(-22 62 60)"/>
+<g fill="#f0e2b8"><circle cx="90" cy="60" r="3.4"/><circle cx="104" cy="60" r="3.4"/><circle cx="118" cy="60" r="3.4"/><circle cx="132" cy="60" r="6"/></g>
+<path d="M154 74V56a13 13 0 0 1 26 0v18l-5-5-4 5-4-5-4 5-5-5z" fill="#ff6b7a"/>
+<g fill="#fff"><circle cx="162" cy="58" r="3.6"/><circle cx="172" cy="58" r="3.6"/></g>
+<g fill="#12203c"><circle cx="161" cy="58" r="1.7"/><circle cx="171" cy="58" r="1.7"/></g>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Maze chase</p>
+					<h3 class="card__title">Maze Muncher</h3>
+					<p class="card__text">Eat every dot while four ghosts hunt you. Power pellets flip the chase.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/breakout.html" style="--accent:#6bc4ff" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Brick breaker art">
+<g rx="3">
+<rect x="22" y="20" width="34" height="12" rx="3" fill="#ff6b7a"/><rect x="60" y="20" width="34" height="12" rx="3" fill="#ffd45c"/>
+<rect x="98" y="20" width="34" height="12" rx="3" fill="#4ee08a"/><rect x="136" y="20" width="34" height="12" rx="3" fill="var(--accent)"/>
+<rect x="22" y="36" width="34" height="12" rx="3" fill="#c58cff"/><rect x="60" y="36" width="34" height="12" rx="3" fill="var(--accent)"/>
+<rect x="98" y="36" width="34" height="12" rx="3" fill="#ff9f5c"/><rect x="136" y="36" width="34" height="12" rx="3" fill="#6bc4ff"/></g>
+<circle cx="112" cy="70" r="6" fill="#eaf0ff"/>
+<path d="M112 70 96 86" stroke="rgba(234,240,255,0.35)" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="70" y="94" width="58" height="9" rx="4.5" fill="var(--accent)"/>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Arcade classic</p>
+					<h3 class="card__title">Brick Breaker</h3>
+					<p class="card__text">Angle the ball off your paddle and clear the wall. Tougher bricks need more hits.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/flappy.html" style="--accent:#7ae0d0" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Flappy bird art">
+<g fill="var(--accent)">
+<rect x="48" y="8" width="26" height="34" rx="5"/><rect x="44" y="40" width="34" height="10" rx="4"/>
+<rect x="44" y="78" width="34" height="10" rx="4"/><rect x="48" y="86" width="26" height="28" rx="5"/>
+<rect x="140" y="8" width="26" height="48" rx="5"/><rect x="136" y="54" width="34" height="10" rx="4"/>
+<rect x="136" y="92" width="34" height="10" rx="4"/><rect x="140" y="100" width="26" height="14" rx="5"/></g>
+<ellipse cx="106" cy="62" rx="15" ry="12" fill="#ffd45c"/>
+<ellipse cx="101" cy="66" rx="8" ry="5" fill="#f0a93c"/>
+<path d="M120 60l11 3-11 4z" fill="#ff8a5c"/>
+<circle cx="111" cy="57" r="2.4" fill="#0d1a26"/>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Reflex</p>
+					<h3 class="card__title">Flap Quest</h3>
+					<p class="card__text">One tap, one bird, endless pipes. Simple to learn and impossible to put down.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/frogger.html" style="--accent:#b58cff" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Road crossing art">
+<rect x="10" y="14" width="180" height="30" rx="6" fill="#123047"/>
+<rect x="10" y="66" width="180" height="38" rx="6" fill="#141b2b"/>
+<g fill="#7a5230"><rect x="26" y="20" width="58" height="8" rx="4"/><rect x="112" y="32" width="64" height="8" rx="4"/></g>
+<g><rect x="30" y="72" width="40" height="12" rx="4" fill="#ff6b7a"/><rect x="120" y="88" width="46" height="12" rx="4" fill="#6bc4ff"/></g>
+<g stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="9 9"><path d="M10 86h180"/></g>
+<g fill="var(--accent)"><rect x="92" y="48" width="18" height="16" rx="6"/><rect x="88" y="52" width="5" height="8" rx="2"/><rect x="109" y="52" width="5" height="8" rx="2"/></g>
+<g fill="#08131f"><circle cx="97" cy="54" r="2"/><circle cx="105" cy="54" r="2"/></g>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Reflex</p>
+					<h3 class="card__title">Road Hopper</h3>
+					<p class="card__text">Dodge five lanes of traffic, then ride the logs across the river to the far bank.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/tic-tac-toe.html" style="--accent:#ff7a9c" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="Tic tac toe art">
+<g stroke="#2b3a5c" stroke-width="4" stroke-linecap="round">
+<path d="M88 18v84M124 18v84M58 46h96M58 74h96"/></g>
+<g stroke="var(--accent)" stroke-width="6" stroke-linecap="round">
+<path d="M64 24l16 16M80 24 64 40M100 80l16 16M116 80l-16 16"/></g>
+<g stroke="#6bc4ff" stroke-width="6" fill="none">
+<circle cx="106" cy="32" r="9"/><circle cx="142" cy="60" r="9"/></g>
+<path d="M64 32h78" stroke="rgba(52,229,160,0.35)" stroke-width="3" stroke-dasharray="5 6"/>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Brain game</p>
+					<h3 class="card__title">Tic-Tac-Toe</h3>
+					<p class="card__text">Three difficulty levels against a real minimax opponent. Hard cannot be beaten.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			<a class="card" href="games/2048.html" style="--accent:#ffb37a" data-game-link>
+				<div class="card__art"><svg viewBox="0 0 200 120" role="img" aria-label="2048 puzzle art">
+<rect x="46" y="10" width="108" height="100" rx="10" fill="#0a1120" stroke="#243250"/>
+<g font-family="ui-monospace, monospace" font-size="17" font-weight="700" text-anchor="middle">
+<rect x="56" y="20" width="42" height="38" rx="7" fill="#dfe7f5"/><text x="77" y="45" fill="#05121a">2</text>
+<rect x="102" y="20" width="42" height="38" rx="7" fill="#7ae0d0"/><text x="123" y="45" fill="#05121a">8</text>
+<rect x="56" y="62" width="42" height="38" rx="7" fill="#ffd45c"/><text x="77" y="87" fill="#1a1204">128</text>
+<rect x="102" y="62" width="42" height="38" rx="7" fill="var(--accent)"/><text x="123" y="87" fill="#05121a">512</text></g>
+</svg></div>
+				<div class="card__body">
+					<p class="card__tag">Brain game</p>
+					<h3 class="card__title">2048</h3>
+					<p class="card__text">Slide the grid, merge matching tiles and chase the 2048 tile. One undo per move.</p>
+					<span class="card__cta">Play now &rarr;</span>
+				</div>
+			</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="shell">
+			<div class="section__head">
+				<div>
+					<p class="eyebrow">Why it is built this way</p>
+					<h2>Small, honest and fast</h2>
+				</div>
+			</div>
+			<div class="feature-grid">
+				<div class="feature">
+					<div class="feature__icon" aria-hidden="true">&#9992;</div>
+					<h3>Truly offline</h3>
+					<p>A service worker caches every page and script on the first visit. After that the
+						whole arcade opens with no connection at all.</p>
+				</div>
+				<div class="feature">
+					<div class="feature__icon" aria-hidden="true">&#9881;</div>
+					<h3>No dependencies</h3>
+					<p>No React, no build step, no CDN fonts. Clone the folder, open index.html and it
+						runs — which is also why it deploys to GitHub Pages in one click.</p>
+				</div>
+				<div class="feature">
+					<div class="feature__icon" aria-hidden="true">&#128241;</div>
+					<h3>Keyboard and touch</h3>
+					<p>Every game reads arrow keys, WASD, swipes and an on-screen pad that only appears
+						on touch devices.</p>
+				</div>
+				<div class="feature">
+					<div class="feature__icon" aria-hidden="true">&#128274;</div>
+					<h3>Nothing leaves your device</h3>
+					<p>Scores live in local storage. There is no account, no analytics and no network
+						request of any kind once the page has loaded.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="about">
+		<div class="shell">
+			<div class="panel">
+				<p class="eyebrow">About &amp; copyright</p>
+				<h2 style="margin-top:.6rem">Made by <span data-site="owner">Abode</span></h2>
+				<p class="footer__blurb" style="max-width:60ch;margin-top:1rem">
+					Every line of code, every sprite and every sound in this arcade was written by hand for
+					this project. The games are original implementations inspired by well known arcade
+					classics; no original code, artwork or trademarks were copied.</p>
+				<div class="hero__cta" style="margin-top:1.6rem">
+					<a class="btn btn--sm" href="https://github.com/your-username/pixel-vault-arcade" data-site-href="github" rel="noopener">View the source</a>
+					<a class="btn btn--sm btn--ghost" href="mailto:abodeseif123@gmail.com" data-site-href="email">Get in touch</a>
+				</div>
+				<p class="stage-bar__note" style="margin-top:1.5rem">
+					&copy; <span data-site="year">2026</span> <span data-site="owner">Abode</span> &middot;
+					<span data-site="licenseNote">All rights reserved. You may play this arcade freely, but the
+					source code may not be copied, redistributed or reused without written permission.</span></p>
+			</div>
+		</div>
+	</section>
+
+</main>
+<footer class="footer">
+	<div class="shell">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="25" rx="7" fill="#111a2c" stroke="var(--accent)" stroke-width="2"/><rect x="9" y="14" width="9" height="3" rx="1.5" fill="var(--accent)"/><rect x="12" y="11" width="3" height="9" rx="1.5" fill="var(--accent)"/><circle cx="26" cy="14" r="2.6" fill="#6bc4ff"/><circle cx="31" cy="20" r="2.6" fill="#ff6b7a"/><rect x="11" y="32" width="18" height="4" rx="2" fill="#243250"/></svg><span class="brand__name"><span data-site="shortName">Pixel Vault</span> Arcade</span></a>
+				<p class="footer__blurb"><span data-site="tagline">Nine offline games. No installs, no ads, no internet required.</span></p>
+			</div>
+			<div>
+				<h3>Games</h3>
+				<ul class="footer__list">
+					<li><a href="games/snake.html">Neon Snake</a></li>
+					<li><a href="games/dino.html">Desert Dash</a></li>
+					<li><a href="games/balloon.html">Sky Drifter</a></li>
+					<li><a href="games/pacman.html">Maze Muncher</a></li>
+					<li><a href="games/breakout.html">Brick Breaker</a></li>
+					<li><a href="games/flappy.html">Flap Quest</a></li>
+					<li><a href="games/frogger.html">Road Hopper</a></li>
+					<li><a href="games/tic-tac-toe.html">Tic-Tac-Toe</a></li>
+					<li><a href="games/2048.html">2048</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3>Project</h3>
+				<ul class="footer__list">
+					<li><a href="https://github.com/your-username/pixel-vault-arcade" data-site-href="github" rel="noopener">Source on GitHub</a></li>
+					<li><a href="mailto:abodeseif123@gmail.com" data-site-href="email">Contact the author</a></li>
+					<li><a href="LICENSE">Licence</a></li>
+					<li><span data-site="location">Beirut, Lebanon</span></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer__base">
+			<p>&copy; <span data-site="year">2026</span> <strong><span data-site="owner">Abode</span></strong> &middot;
+				<span data-site="license">All rights reserved</span>. Built from scratch, no engines, no trackers.</p>
+			<span class="footer__badge">v<span data-site="version">1.0.0</span></span>
+		</div>
+	</div>
+</footer>
+	<script src="js/site-config.js"></script>
+	<script src="js/core/engine.js"></script>
+	<script src="js/core/shell.js"></script>
+</body>
+</html>

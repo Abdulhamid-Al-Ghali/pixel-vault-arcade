@@ -1,0 +1,473 @@
+/* =============================================================
+   PIXEL VAULT ARCADE — game page
+   ============================================================= */
+
+.game-main {
+	padding-block: clamp(1.6rem, 4vw, 2.6rem) clamp(2.4rem, 5vw, 3.6rem);
+	display: grid;
+	gap: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.crumbs {
+	font-family: var(--mono);
+	font-size: 0.74rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--txt-faint);
+}
+.crumbs a {
+	color: var(--txt-faint);
+}
+.crumbs a:hover {
+	color: var(--accent);
+}
+
+.game-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+}
+.game-head h1 {
+	font-size: clamp(1.85rem, 4vw, 2.6rem);
+	margin-top: 0.55rem;
+}
+.game-head__lede {
+	color: var(--txt-dim);
+	margin-top: 0.7rem;
+	max-width: 52ch;
+}
+.game-head__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.45rem 0.95rem;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+	background: color-mix(in srgb, var(--accent) 12%, transparent);
+	color: var(--accent);
+	font-family: var(--mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+/* -------------------------------------------------------- the rig */
+.rig {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 288px;
+	gap: clamp(1.2rem, 2.5vw, 1.9rem);
+	align-items: start;
+}
+
+.stage-wrap {
+	background: linear-gradient(180deg, #101a2e 0%, #080d1a 100%);
+	border: 1px solid var(--line);
+	border-radius: var(--r-xl);
+	padding: clamp(0.9rem, 2vw, 1.25rem);
+	box-shadow: var(--shadow-lg);
+}
+
+.hud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+	margin-bottom: 0.95rem;
+}
+.hud__cell {
+	flex: 1 1 92px;
+	background: #0a1120;
+	border: 1px solid var(--line-soft);
+	border-radius: var(--r-sm);
+	padding: 0.6rem 0.8rem 0.65rem;
+	display: grid;
+	gap: 0.1rem;
+}
+.hud__key {
+	font-family: var(--mono);
+	font-size: 0.63rem;
+	letter-spacing: 0.17em;
+	text-transform: uppercase;
+	color: var(--txt-faint);
+}
+.hud__val {
+	font-family: var(--mono);
+	font-size: 1.22rem;
+	font-weight: 700;
+	color: var(--txt);
+	line-height: 1.25;
+}
+.hud__cell--accent .hud__val {
+	color: var(--accent);
+}
+
+.stage {
+	position: relative;
+	border-radius: var(--r-md);
+	overflow: hidden;
+	background: #04070e;
+	border: 1px solid #1d2942;
+	/* Tall games would otherwise run off the screen: cap the height and let
+	   the width follow the game's own aspect ratio (--ar, set per page). */
+	max-width: calc(var(--stage-h, min(72vh, 700px)) * var(--ar, 6));
+	margin-inline: auto;
+}
+.stage canvas {
+	width: 100%;
+	height: auto;
+	display: block;
+	touch-action: none;
+}
+.stage--pad {
+	padding: clamp(1rem, 3vw, 2rem);
+	display: grid;
+	place-items: center;
+	min-height: 380px;
+}
+
+/* ------------------------------------------------------- overlay */
+.overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	display: grid;
+	place-items: center;
+	padding: 1.4rem;
+	background: rgba(4, 7, 14, 0.86);
+	backdrop-filter: blur(3px);
+	text-align: center;
+}
+.overlay[hidden] {
+	display: none;
+}
+.overlay__card {
+	max-width: 400px;
+	display: grid;
+	gap: 0.75rem;
+	justify-items: center;
+}
+.overlay__kicker {
+	font-family: var(--mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+.overlay__title {
+	font-size: clamp(1.4rem, 3.4vw, 1.95rem);
+}
+.overlay__text {
+	color: var(--txt-dim);
+	font-size: 0.95rem;
+}
+.overlay__card .btn {
+	margin-top: 0.5rem;
+}
+.overlay__hint {
+	font-family: var(--mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.1em;
+	color: var(--txt-faint);
+	min-height: 1em;
+}
+
+/* ------------------------------------------------------- controls */
+.stage-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+.stage-bar__group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+}
+.stage-bar__note {
+	font-size: 0.82rem;
+	color: var(--txt-faint);
+}
+
+.dpad {
+	display: none;
+	grid-template-columns: repeat(3, 58px);
+	grid-template-rows: repeat(2, 52px);
+	gap: 0.5rem;
+	justify-content: center;
+	margin-top: 1rem;
+}
+.dpad button {
+	border: 1px solid var(--line);
+	background: var(--panel);
+	color: var(--txt);
+	border-radius: var(--r-sm);
+	font-size: 1.1rem;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+.dpad button:active {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.dpad__up {
+	grid-area: 1 / 2;
+}
+.dpad__left {
+	grid-area: 2 / 1;
+}
+.dpad__down {
+	grid-area: 2 / 2;
+}
+.dpad__right {
+	grid-area: 2 / 3;
+}
+
+@media (pointer: coarse) {
+	.dpad {
+		display: grid;
+	}
+}
+
+/* ----------------------------------------------------- side panel */
+.side {
+	display: grid;
+	gap: 1.1rem;
+	position: sticky;
+	top: 88px;
+}
+.side__box {
+	border: 1px solid var(--line-soft);
+	border-radius: var(--r-md);
+	background: rgba(17, 26, 44, 0.6);
+	padding: 1.25rem 1.35rem 1.4rem;
+}
+.side__box h2 {
+	font-size: 0.72rem;
+	font-family: var(--mono);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--txt-faint);
+	font-weight: 600;
+	margin-bottom: 1rem;
+}
+
+.keys {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0;
+}
+.keys__row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	font-size: 0.9rem;
+}
+.keys__row dt {
+	color: var(--txt-dim);
+	flex: 1;
+}
+.keys__row dd {
+	margin: 0;
+	flex: 0 0 auto;
+}
+kbd {
+	font-family: var(--mono);
+	font-size: 0.74rem;
+	background: #0a1120;
+	border: 1px solid var(--line);
+	border-bottom-width: 2px;
+	border-radius: 6px;
+	padding: 0.22rem 0.45rem;
+	color: var(--txt);
+	white-space: nowrap;
+}
+
+.tips {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.7rem;
+	font-size: 0.9rem;
+	color: var(--txt-dim);
+}
+.tips li {
+	display: flex;
+	gap: 0.6rem;
+}
+.tips li::before {
+	content: "\25B8";
+	color: var(--accent);
+	flex: 0 0 auto;
+}
+
+.rules {
+	color: var(--txt-dim);
+	font-size: 0.92rem;
+	display: grid;
+	gap: 0.8rem;
+}
+.rules strong {
+	color: var(--txt);
+}
+
+/* ------------------------------------------------------- next-up */
+.next-up {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.5rem 0.95rem;
+	border-radius: 999px;
+	border: 1px solid var(--line-soft);
+	background: rgba(17, 26, 44, 0.6);
+	color: var(--txt-dim);
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+.chip:hover {
+	color: var(--txt);
+	border-color: var(--accent);
+	text-decoration: none;
+}
+
+@media (max-width: 1020px) {
+	.rig {
+		grid-template-columns: 1fr;
+	}
+	.side {
+		position: static;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	}
+}
+
+/* ============================================================
+   DOM-based games (Tic-Tac-Toe, 2048)
+   ============================================================ */
+
+.ttt {
+	display: grid;
+	gap: 1.35rem;
+	justify-items: center;
+	width: 100%;
+	max-width: 420px;
+}
+.ttt__board {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.7rem;
+	width: 100%;
+	aspect-ratio: 1;
+}
+.ttt__cell {
+	border: 1px solid var(--line);
+	background: #0a1120;
+	border-radius: var(--r-md);
+	font-family: var(--mono);
+	font-size: clamp(2rem, 9vw, 3.1rem);
+	font-weight: 700;
+	color: var(--txt);
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ttt__cell:hover:not(:disabled) {
+	border-color: var(--accent);
+}
+.ttt__cell:disabled {
+	cursor: default;
+}
+.ttt__cell[data-mark="X"] {
+	color: var(--accent);
+}
+.ttt__cell[data-mark="O"] {
+	color: #6bc4ff;
+}
+.ttt__cell.is-win {
+	background: color-mix(in srgb, var(--accent) 18%, #0a1120);
+	border-color: var(--accent);
+}
+.ttt__levels {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.ttt__levels button {
+	padding: 0.5rem 1.05rem;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--panel);
+	color: var(--txt-dim);
+	font: inherit;
+	font-size: 0.86rem;
+	font-weight: 650;
+	cursor: pointer;
+}
+.ttt__levels button[aria-pressed="true"] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-ink);
+}
+.ttt__status {
+	font-family: var(--mono);
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--txt-dim);
+	min-height: 1.4em;
+	text-align: center;
+}
+
+.g2048 {
+	width: 100%;
+	max-width: 440px;
+}
+.g2048__board {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1;
+	background: #0a1120;
+	border: 1px solid var(--line);
+	border-radius: var(--r-md);
+	padding: 3%;
+	touch-action: none;
+}
+.g2048__cell {
+	position: absolute;
+	background: rgba(255, 255, 255, 0.035);
+	border-radius: 8px;
+}
+.g2048__tile {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	border-radius: 8px;
+	font-family: var(--mono);
+	font-weight: 700;
+	color: #05121a;
+	background: var(--accent);
+	transition: transform 0.11s ease-out;
+	will-change: transform;
+}
+.g2048__tile.is-new {
+	animation: pop 0.14s ease-out;
+}
+@keyframes pop {
+	from {
+		transform: scale(0.6);
+	}
+	to {
+		transform: scale(1);
+	}
+}

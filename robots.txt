@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# The source of this site is proprietary. See LICENSE.

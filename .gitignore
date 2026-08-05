@@ -1,0 +1,38 @@
+# --- OS noise -------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Editors --------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Node (only if you ever add tooling) ----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# --- Local env / build output ---------------------------------------
+.env
+.env.local
+dist/
+build/
+.cache/
+.parcel-cache/
+.tmp/
+
+# --- Logs and archives ----------------------------------------------
+*.log
+*.zip
+*.tar.gz
